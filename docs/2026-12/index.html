@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Puppy Chow No. 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Public+Sans:ital,wght@0,400;0,600;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: single reading column; each item is a "kennel card" — chips for evidence metadata, a bias box, an "on the floor" line. */
+:root{
+  --bg:#f3f5f2; --surface:#ffffff; --ink:#1b2622; --muted:#5a6863; --rule:#d6ddd8;
+  --accent:#1d6b55; --accent-soft:#e1efe9; --warn:#8a5a00; --warn-soft:#fbf1dc;
+  --display:"Bricolage Grotesque", "Avenir Next", system-ui, sans-serif;
+  --body:"Public Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono:"IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#121815; --surface:#1a221e; --ink:#e3ebe6; --muted:#9aa9a2; --rule:#2c3833;
+    --accent:#6fcfae; --accent-soft:#1f3a31; --warn:#f0c46a; --warn-soft:#3a2f17; color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#121815; --surface:#1a221e; --ink:#e3ebe6; --muted:#9aa9a2; --rule:#2c3833;
+  --accent:#6fcfae; --accent-soft:#1f3a31; --warn:#f0c46a; --warn-soft:#3a2f17; color-scheme:dark;
+}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 var(--body);
+  padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));padding-block:0 64px}
+.wrap{max-width:46rem;margin:0 auto}
+a{color:var(--accent);text-underline-offset:2px}
+a:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+header{padding-block:48px 28px;border-bottom:2px solid var(--ink)}
+.mast{font:500 13px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:flex;flex-wrap:wrap;gap:8px 20px}
+h1{font:700 clamp(2.4rem,7vw,3.6rem)/1 var(--display);letter-spacing:-.02em;margin:14px 0 10px;text-wrap:balance}
+.dek{color:var(--muted);max-width:38rem;margin:0}
+h2{font:700 1.6rem/1.15 var(--display);margin:56px 0 6px;text-wrap:balance}
+.sec-note{color:var(--muted);margin:0 0 20px;font-size:.95rem}
+h3{font:600 1.12rem/1.3 var(--body);margin:0;text-wrap:balance}
+.tldr{margin-top:28px;display:grid;gap:12px}
+.tldr li{list-style:none;padding:14px 16px;background:var(--surface);border:1px solid var(--rule);border-radius:6px}
+.tldr ol{padding:0;margin:0;display:grid;gap:10px}
+.tldr b{font-family:var(--display);font-weight:700}
+.items{display:grid;gap:20px}
+.card{background:var(--surface);border:1px solid var(--rule);border-radius:6px;padding:20px;display:grid;gap:12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:500 12px/1 var(--mono);padding:5px 8px;border-radius:3px;background:var(--accent-soft);color:var(--ink);font-variant-numeric:tabular-nums}
+.chip.out{background:var(--warn-soft);color:var(--warn)}
+.card p{margin:0}
+blockquote{margin:0;padding-left:12px;border-left:2px solid var(--rule);color:var(--muted);font-style:italic}
+.salt{background:var(--warn-soft);border-radius:4px;padding:10px 12px;font-size:.93rem}
+.salt::before{content:"Grain of salt";display:block;font:500 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--warn);margin-bottom:2px}
+.floor{border-top:1px dashed var(--rule);padding-top:10px}
+.floor::before{content:"On the floor";display:block;font:500 11px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--accent);margin-bottom:2px}
+.src{font:400 13px/1.5 var(--mono);color:var(--muted);word-break:break-word}
+.context{margin-top:24px;border:1px dashed var(--rule);border-radius:6px;padding:16px 20px}
+.context h4{font:500 12px/1.4 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--warn);margin:0 0 10px}
+.context ul{margin:0;padding-left:18px;display:grid;gap:10px}
+footer{margin-top:56px;padding-top:20px;border-top:2px solid var(--ink);font-size:.92rem;color:var(--muted)}
+footer h2{margin-top:0;font-size:1.2rem;color:var(--ink)}
+footer ul{padding-left:18px;display:grid;gap:6px}
+@media (max-width:480px){.card{padding:16px}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap">
+<header>
+  <div class="mast"><span>Issue No. 3</span><span>Nov 1 – Nov 30, 2026</span><span>San Diego</span></div>
+  <h1>Puppy Chow</h1>
+  <p class="dek">New dog behavior research, California law, and San Diego shelter news, written for the people working the kennels. Every claim links to the page it came from.</p>
+</header>
+
+<section class="tldr" aria-label="Top three">
+  <ol>
+    <li><b>SDHS says it is building 30 double-sided dog habitats alongside a $15M community vet hospital.</b> The release also says SDHS has had record adult dog numbers for 14 consecutive months. It is SDHS's own release with a donation appeal. Nov 10. <a href="https://sdhumane.org/san-diego-humane-society-begins-construction-on-community-veterinary-hospital-2/">sdhumane.org</a></li>
+    <li><b>A new review argues adoption success should be judged on the quality of the placement, not only the number of animals leaving the shelter.</b> The abstract gives no search method or study count, so it is a framing piece. Nov 19. <a href="https://doi.org/10.3390/ani16223681">Animals</a></li>
+    <li><b>In a small operant study of pet dogs, food had greater reinforcing efficacy than social interaction.</b> Lab task, abstract only, sample size not given in the abstract. Nov. <a href="https://doi.org/10.1002/jeab.70159">JEAB</a></li>
+  </ol>
+</section>
+
+<section aria-labelledby="research">
+  <h2 id="research">Research</h2>
+  <p class="sec-note">A thin month, especially for shelter dogs. Three PubMed queries by entry date for Nov 1–30 returned 33 unique records, plus one more from a journal-restricted query; I read all the abstracts. No shelter-dog behavior intervention study with a November publication date turned up. All cards are summarized from abstracts only.</p>
+  <div class="items">
+
+    <article class="card">
+      <div class="chips"><span class="chip">Review (type not stated)</span><span class="chip">No n or search method in abstract</span><span class="chip">Animals · Nov 19</span><span class="chip">Abstract only</span></div>
+      <h3>Review: judge adoption by fit and longevity of the placement, not only by exits</h3>
+      <p>Pilarczyk et al. review causes of dog homelessness and the role of shelters. They argue adoption success depends on a dog's behavior, which they say is shaped by past experience and the shelter environment.</p>
+      <blockquote>“effectiveness of adoption should be considered not only quantitatively, i.e., in terms of the number of animals leaving the shelter, but also qualitatively”</blockquote>
+      <p class="salt">The abstract doesn't say how studies were selected or how many were included, so evidence quality can't be judged from it. The authors declare no conflicts of interest. The recommendations (welfare, enrichment, individual behavior assessment) are broad.</p>
+      <p class="floor">Useful as a framing for return-rate conversations. It isn't evidence that any particular program works.</p>
+      <p class="src"><a href="https://doi.org/10.3390/ani16223681">doi.org/10.3390/ani16223681</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/43087645/">PMID 43087645</a></p>
+    </article>
+
+    <article class="card">
+      <div class="chips"><span class="chip">Operant demand analysis</span><span class="chip">n not stated in abstract</span><span class="chip">Pet dogs</span><span class="chip">J Exp Anal Behav · Nov</span><span class="chip">Abstract only</span></div>
+      <h3>Dogs worked harder for food than for social interaction</h3>
+      <p>Saini et al. had dogs nose-touch to earn food or social interaction at rising response requirements.</p>
+      <blockquote>“food demonstrates greater essential value and has greater reinforcing efficacy relative to social interaction”</blockquote>
+      <p>The abstract also says social interaction demand was lower and more elastic, and that social reinforcement showed primarily complementary relations with food for most dogs, with some evidence of substitution in one subject.</p>
+      <p class="salt">The abstract doesn't give the number of dogs. It is pet dogs in a lab task, and it measures reinforcer value, not the effectiveness of any training method. No conflicts declared.</p>
+      <p class="floor">Pet dogs in a lab task; don't extend it to shelter dogs or to any method without more evidence.</p>
+      <p class="src"><a href="https://doi.org/10.1002/jeab.70159">doi.org/10.1002/jeab.70159</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/43056739/">PMID 43056739</a></p>
+    </article>
+
+    <article class="card">
+      <div class="chips"><span class="chip">Owner survey, retrospective</span><span class="chip">232 owners</span><span class="chip">Noto earthquake, Japan</span><span class="chip">J Appl Anim Welf Sci · Nov 23</span><span class="chip">Abstract only</span></div>
+      <h3>After an earthquake, owners reported fear-related behaviors in about 41% of dogs</h3>
+      <p>Kikkawa-Fritz et al. surveyed owners. Per the abstract, 96 dogs (41.4%) showed fear-related behaviors, and 24 of 74 dogs at evacuation sites (32.4%) did.</p>
+      <p class="salt">Owner-reported and retrospective, one disaster, one country. I read only the abstract.</p>
+      <p class="floor">A rough disaster-planning aside; it says nothing about shelter dogs.</p>
+      <p class="src"><a href="https://doi.org/10.1080/10888705.2026.2764199">doi.org/10.1080/10888705.2026.2764199</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/43071444/">PMID 43071444</a></p>
+    </article>
+
+    <article class="card">
+      <div class="chips"><span class="chip">Pre/post, no control</span><span class="chip">13 teams</span><span class="chip">Operational explosive-detection teams, Texas and Florida</span><span class="chip">Animals · Nov 6</span><span class="chip">Abstract only</span></div>
+      <h3>Detection teams improved on sealed parcels after practice matched to the real search</h3>
+      <blockquote>“odor recognition does not necessarily translate to effective source localization in sealed parcels”</blockquote>
+      <p>Bunker et al. report overall sealed-parcel detection sensitivity rose by 35 percentage points (p = 0.0078). The abstract says neither individual change (C4 from 38% to 69%, TNT from 15% to 54%) reached statistical significance.</p>
+      <p class="salt">No control group, 13 teams, and the abstract doesn't say who funded it. Not a shelter study.</p>
+      <p class="floor">A working-dog aside on training transfer; no shelter implication.</p>
+      <p class="src"><a href="https://doi.org/10.3390/ani16213513">doi.org/10.3390/ani16213513</a> · <a href="https://pubmed.ncbi.nlm.nih.gov/43027244/">PMID 43027244</a></p>
+    </article>
+  </div>
+
+  <div class="context">
+    <h4>Just missed the window (published before Nov 1)</h4>
+    <ul>
+      <li><b>O'Reilly et al., Animals, Oct 27:</b> interviews with 30 community members at the Wisconsin Humane Society about conversation-based adoption policies. The funding statement says the grant from Humane World for Animals required publication regardless of its support for such policies. <a href="https://pubmed.ncbi.nlm.nih.gov/43027122/">PMID 43027122</a></li>
+      <li><b>Gazzano et al., Front Vet Sci, Oct 23:</b> systematic review of 32 studies on judgment bias tasks in dogs; the abstract says “substantial validity and reliability limitations remain.” <a href="https://pubmed.ncbi.nlm.nih.gov/42997318/">PMID 42997318</a></li>
+      <li><b>Miller et al., BMC Vet Res, Aug 29:</b> 48 owner-dog pairs; the abstract says “None of the owner-delivered strategies reliably reduced stress-related behaviour versus passive control in this setting.” Pet dogs, mild stressor. <a href="https://pubmed.ncbi.nlm.nih.gov/43073977/">PMID 43073977</a></li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="law">
+  <h2 id="law">California law</h2>
+  <p class="sec-note">Nothing dated Nov 1–30 turned up: no dog, shelter, or trainer bill action, signing, or veto. I could not read leginfo, Digital Democracy, or the governor's chapter lists this run (bot checks, not bypassed), so absence is not confirmation.</p>
+
+  <div class="context">
+    <h4>Context: earlier bills, re-checked on secondary sources</h4>
+    <ul>
+      <li><b>AB 1999 (Kalra), shelter veterinarian license / VCPR.</b> The governor's Sept 14 list shows it. dvm360 (Oct 12) cites Chapter 205 and says the statute “would take effect January 1, 2027.” That is trade press, not the statute. <a href="https://www.gov.ca.gov/2026/09/14/governor-newsom-signs-legislation-9-14-2026/">Governor, Sept 14</a> · <a href="https://www.dvm360.com/view/new-california-law-changes-vcpr-rules-and-expands-licensing-options-for-veterinarians">dvm360</a></li>
+      <li><b>SB 1296, pet policy disclosure.</b> recordinglaw.com (Oct 5) says Chapter 1025, approved Sept 30, 2026, operative April 1, 2027. Matches earlier issues. <a href="https://www.recordinglaw.com/news/california-sb-1296-rental-pet-policy-disclosure/">recordinglaw.com</a></li>
+      <li><b>AB 2344 (Haney), seized animals.</b> Still unconfirmed on a readable primary source: the final vote (No. 2 noted 78–0 in the Assembly) and the Jan 1, 2027 effective date. The Contra Costa News piece (Sept 1) gives no vote count. <a href="https://contracosta.news/2026/09/01/california-legislature-sends-bill-to-get-abused-animals-into-safe-homes-faster-to-governor/">Contra Costa News</a></li>
+    </ul>
+  </div>
+</section>
+
+<section aria-labelledby="local">
+  <h2 id="local">San Diego</h2>
+  <p class="sec-note">One usable item. No ordinances, disease outbreaks, or trainer events turned up, and the County's news center homepage showed no November animal-services items.</p>
+  <div class="items">
+
+    <article class="card">
+      <div class="chips"><span class="chip">SDHS own press release</span><span class="chip">Nov 10</span></div>
+      <h3>SDHS begins construction on a community vet hospital that adds 30 double-sided dog habitats</h3>
+      <p>The release describes a $15 million project at 5485 Gaines St. in San Diego with exam rooms, a surgical suite, and the Canepa Family Spay/Neuter Center. It says the initiative will “add 30 double-sided dog habitats designed to reduce stress, minimize disease transmission and support behavioral health,” and that SDHS has had record adult dog numbers for 14 consecutive months.</p>
+      <blockquote>“This hospital will help us reach pet families before they face the impossible choice between caring for themselves and caring for their pets”</blockquote>
+      <p>The quote is from Dr. Gary Weitzman, president and CEO.</p>
+      <p class="salt">This is SDHS's own release and it includes a donation appeal. The 14-month figure is self-reported, and I read no independent coverage. I didn't see a timeline for when the habitats open.</p>
+      <p class="floor">SDHS reports sustained adult-dog pressure and new habitats on the way. Nothing here says when new habitats come online.</p>
+      <p class="src"><a href="https://sdhumane.org/san-diego-humane-society-begins-construction-on-community-veterinary-hospital-2/">sdhumane.org</a></p>
+    </article>
+  </div>
+</section>
+
+<footer>
+  <h2>How this issue was made</h2>
+  <ul>
+    <li>No. 3 covers Nov 1–30, 2026.</li>
+    <li>Research: three PubMed queries by entry date for Nov 1–30 (33 unique records) plus one journal-restricted query (1 more); abstracts read. Many seen-but-not-carded papers (assistance-dog, SAR, gut-microbiome, breed-genetics, and cat-shelter studies among them). Items listed as “just missed” turned up in the November PubMed search but carry earlier publication dates.</li>
+    <li>Blocked or unread: ScienceDirect (Applied Animal Behaviour Science) returned 403. MDPI, Frontiers, Animal Cognition, and Journal of Veterinary Behavior were covered only through PubMed. The IAABC Journal's newest issue shown was October 2026.</li>
+    <li>Law: leginfo, Digital Democracy, LegiScan, and the governor's search page returned bot checks or 403 and were not bypassed. Social Compassion in Legislation, SDHS advocacy pages, and the CVMA chart were not checked.</li>
+    <li>Local: the SDHS half-off adult dog adoption page (Oct 29–31) body was still unreadable, so nothing beyond No. 2's headline-level mention is used. Axios returned 403. Board of Supervisors and City Council agendas, Times of San Diego, Union-Tribune, NBC 7, 10News, Fox 5, CBS 8, Voice of San Diego, Hoodline, Patch, and other area shelters were not directly checked.</li>
+    <li>Fetch tools returned summaries rather than raw page text; a critic pass re-checked quotes against the linked pages and the flagged quote errors were corrected.</li>
+    <li>Stance: this newsletter doesn't take a side on training methods. It reports what each source says and flags who is saying it.</li>
+  </ul>
+</footer>
+</div>
+</body>
+</html>
